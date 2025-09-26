@@ -1,0 +1,85 @@
+{
+  "name": "cognitivtrust",
+  "displayName": "CognitivTrust",
+  "description": "Secure coding assistant that enriches prompts and scans code with Semgrep to detect and fix security anti-patterns.",
+  "version": "0.0.1",
+  "publisher": "your-publisher-id",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "*",
+    "onStartupFinished",
+    "onCommand:cognitivtrust.enrichPrompt",
+    "onCommand:cognitivtrust.scanCurrentFile",
+    "onLanguage:javascript",
+    "onLanguage:typescript"
+  ],
+  "main": "./out/extension.js",
+  "files": [
+    "out/**",
+    "resources/**",
+    "README.md",
+    "package.json",
+    "tsconfig.json",
+    ".vscodeignore"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cognitivtrust.enrichPrompt",
+        "title": "CognitivTrust: Enrich AI Prompt with Security"
+      },
+      {
+        "command": "cognitivtrust.scanCurrentFile",
+        "title": "CognitivTrust: Scan Current File"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "CognitivTrust Settings",
+      "properties": {
+        "cognitivtrust.semgrepPath": {
+          "type": "string",
+          "default": "semgrep",
+          "description": "Path to the Semgrep executable (use full path on Windows if needed)."
+        },
+        "cognitivtrust.enableTypingScan": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scan on typing with debounce."
+        },
+        "cognitivtrust.typingDebounceMs": {
+          "type": "number",
+          "default": 800,
+          "description": "Debounce in milliseconds for typing-triggered scans."
+        },
+        "cognitivtrust.enableSaveScan": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scan on save."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "echo 'no linter configured'",
+    "test": "echo 'no tests yet'"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.3",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0",
+    "esbuild": "^0.21.5"
+  },
+  "dependencies": {}
+}
+
+

@@ -1,0 +1,13 @@
+rules:
+  - id: express-missing-auth
+    languages: [javascript, typescript]
+    message: "Express route without authorization check. Ensure auth middleware is applied."
+    severity: WARNING
+    patterns:
+      - pattern: |
+          app.$METHOD($ROUTE, (req, res) => { ... })
+      - pattern-not: |
+          app.$METHOD($ROUTE, $AUTH, (req, res) => { ... })
+    metadata:
+      category: authorization
+
